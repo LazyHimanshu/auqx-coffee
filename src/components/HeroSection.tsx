@@ -7,8 +7,8 @@ const HeroSection: React.FC = () => {
     <section id="hero" className="relative min-h-screen bg-coffee-dark text-white flex items-center overflow-hidden">
       <div className="absolute inset-0 z-0">
         <img 
-          src="/lovable-uploads/8a390cb7-11e9-491e-9db1-a30422e9558c.png" 
-          alt="Coffee cup with coffee beans" 
+          src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?q=80&w=1920&auto=format&fit=crop" 
+          alt="Coffee beans background" 
           className="w-full h-full object-cover opacity-40"
         />
         <div className="absolute inset-0 hero-gradient"></div>
@@ -38,8 +38,8 @@ const HeroSection: React.FC = () => {
           
           <div className="relative hidden lg:block">
             <img 
-              src="/lovable-uploads/8a390cb7-11e9-491e-9db1-a30422e9558c.png" 
-              alt="Coffee cup with coffee beans" 
+              src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1200&auto=format&fit=crop" 
+              alt="Coffee cup with latte art" 
               className="max-w-full rounded-lg shadow-2xl animate-fade-in"
             />
           </div>
