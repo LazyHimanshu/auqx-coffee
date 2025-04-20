@@ -23,30 +23,6 @@
     <!-- IMPORTANT: DO NOT REMOVE THIS SCRIPT TAG OR THIS VERY COMMENT! -->
     <script src="https://cdn.gpteng.co/gptengineer.js" type="module"></script>
     <script type="module" src="/src/main.tsx"></script>
-    <script>
-  function hideLovableBadge() {
-    const badgeSelectors = [
-      '[data-testid="lovable-badge"]',
-      '.lovable-badge'
-    ];
-
-    badgeSelectors.forEach(selector => {
-      const badge = document.querySelector(selector);
-      if (badge) {
-        badge.style.display = 'none';
-      }
-    });
-  }
-
-  // Run initially
-  hideLovableBadge();
-
-  // Keep trying every 500ms (badge may appear after initial load)
-  const interval = setInterval(hideLovableBadge, 500);
-
-  // Optional: stop trying after 10 seconds
-  setTimeout(() => clearInterval(interval), 10000);
-</script>
 
   </body>
 </html>
