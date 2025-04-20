@@ -51,7 +51,7 @@ const MenuSection: React.FC = () => {
         {
           title: "Fruit Smoothie",
           description: "Blended fresh fruits with ice and yogurt",
-          image: "https://images.unsplash.com/photo-1589734580748-6d13fb8b4ce3?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80"
+          image: "https://thumbs.dreamstime.com/b/snacks-refreshments-sandwiches-cherry-tomatoes-cakes-other-reception-66427051.jpg"
         },
         {
           title: "Italian Soda",
