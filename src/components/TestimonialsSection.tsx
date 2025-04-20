@@ -62,14 +62,15 @@ const TestimonialsSection: React.FC = () => {
               {testimonials.map((testimonial) => (
                 <Card 
                   key={testimonial.id} 
-                  className="flex-shrink-0 w-full md:w-96 bg-white shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 hover:bg-coffee-light/10 snap-center"
+                  className="flex-shrink-0 w-full md:w-96 bg-white shadow-md coffee-hover transition-all duration-300 transform snap-center"
                 >
                   <CardContent className="p-6 flex flex-col items-center text-center">
                     <div className="w-20 h-20 rounded-full overflow-hidden mb-4 border-2 border-coffee-accent shadow-md">
                       <img 
                         src={testimonial.avatar} 
                         alt={testimonial.name} 
-                        className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+                        className="w-full h-full object-cover image-hover"
+                        loading="lazy"
                       />
                     </div>
                     <h3 className="font-bold text-xl text-coffee-dark">{testimonial.name}</h3>

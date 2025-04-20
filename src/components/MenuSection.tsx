@@ -62,7 +62,6 @@ const MenuSection: React.FC = () => {
     }
   ];
 
-  // Food menu categories
   const foodCategories: MenuCategory[] = [
     {
       title: "Special Combos",
@@ -96,7 +95,7 @@ const MenuSection: React.FC = () => {
     }
   ];
 
-  // Let's make both menu sections dark background now
+  // Make both menu sections dark background
   const renderMenuSection = (title: string, categories: MenuCategory[]) => (
     <div className="py-16 bg-coffee-dark text-white">
       <div className="container mx-auto px-6">
@@ -106,11 +105,12 @@ const MenuSection: React.FC = () => {
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {categories.map((category, index) => (
-            <div key={index} className="flex flex-col items-center group">
+            <div key={index} className="flex flex-col items-center coffee-hover group">
               <div className="w-40 h-40 rounded-full overflow-hidden mb-6 border-2 border-coffee-accent/50 shadow-lg transition-all duration-300 group-hover:border-coffee-accent">
                 <img 
                   src={category.items[0].image} 
-                  alt={category.items[0].title} 
+                  alt={category.items[0].title}
+                  loading="lazy"
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                 />
               </div>

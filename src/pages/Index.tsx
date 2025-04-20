@@ -19,7 +19,7 @@ const Index: React.FC = () => {
   }, []);
   
   return (
-    <div className="min-h-screen overflow-hidden">
+    <div className="min-h-screen overflow-hidden no-horizontal-overflow">
       <Header />
       <HeroSection />
       <AboutSection />

@@ -54,11 +54,12 @@ const GallerySection: React.FC = () => {
           {galleryImages.map((image, index) => (
             <HoverCard key={index}>
               <HoverCardTrigger asChild>
-                <div className="group overflow-hidden rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer bg-black/20 border border-coffee-accent/20">
+                <div className="group overflow-hidden rounded-lg shadow-lg coffee-hover cursor-pointer bg-black/20 border border-coffee-accent/20">
                   <div className="aspect-square overflow-hidden">
                     <img 
                       src={image.src} 
-                      alt={image.alt} 
+                      alt={image.alt}
+                      loading="lazy"
                       className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-in-out"
                     />
                   </div>
