@@ -1,7 +1,9 @@
 
-import React from "react";
+import React, { useState } from "react";
 import { ChevronLeft, ChevronRight, Star } from "lucide-react";
 import { Card, CardContent } from "./ui/card";
+import { ScrollArea } from "./ui/scroll-area";
+import "../components/ui/ScrollStyles.css";
 
 interface Testimonial {
   id: number;
@@ -13,6 +15,7 @@ interface Testimonial {
 }
 
 const TestimonialsSection: React.FC = () => {
+  const [activeIndex, setActiveIndex] = useState(0);
   const testimonials: Testimonial[] = [
     {
       id: 1,
@@ -40,48 +43,65 @@ const TestimonialsSection: React.FC = () => {
     }
   ];
 
+  const nextTestimonial = () => {
+    setActiveIndex((prev) => (prev + 1) % testimonials.length);
+  };
+
+  const prevTestimonial = () => {
+    setActiveIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
+  };
+
   return (
     <section id="testimonials" className="py-20 bg-coffee-cream">
       <div className="container mx-auto px-6">
         <h2 className="section-title">TESTIMONIALS</h2>
         
-        <div className="mt-12 relative">
-          <div className="flex overflow-x-auto gap-6 pb-6 hide-scrollbar">
-            {testimonials.map((testimonial) => (
-              <Card key={testimonial.id} className="flex-shrink-0 w-full md:w-96 bg-white shadow-md">
-                <CardContent className="p-6 flex flex-col items-center text-center">
-                  <img 
-                    src={testimonial.avatar} 
-                    alt={testimonial.name} 
-                    className="w-20 h-20 rounded-full object-cover mb-4"
-                  />
-                  <h3 className="font-bold text-xl text-coffee-dark">{testimonial.name}</h3>
-                  <p className="text-coffee-medium text-sm mb-4">{testimonial.role}</p>
-                  <p className="text-gray-600 mb-4">{testimonial.comment}</p>
-                  <div className="flex gap-1">
-                    {[...Array(5)].map((_, i) => (
-                      <Star 
-                        key={i} 
-                        size={16} 
-                        className={i < testimonial.rating ? "fill-yellow-400 text-yellow-400" : "text-gray-300"} 
+        <div className="mt-12 relative max-w-4xl mx-auto">
+          <ScrollArea className="w-full hide-scrollbar">
+            <div className="flex overflow-x-auto gap-6 pb-6 hide-scrollbar snap-x snap-mandatory">
+              {testimonials.map((testimonial) => (
+                <Card 
+                  key={testimonial.id} 
+                  className="flex-shrink-0 w-full md:w-96 bg-white shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 hover:bg-coffee-light/10 snap-center"
+                >
+                  <CardContent className="p-6 flex flex-col items-center text-center">
+                    <div className="w-20 h-20 rounded-full overflow-hidden mb-4 border-2 border-coffee-accent shadow-md">
+                      <img 
+                        src={testimonial.avatar} 
+                        alt={testimonial.name} 
+                        className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
                       />
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+                    </div>
+                    <h3 className="font-bold text-xl text-coffee-dark">{testimonial.name}</h3>
+                    <p className="text-coffee-medium text-sm mb-4">{testimonial.role}</p>
+                    <p className="text-gray-600 mb-4 italic">{testimonial.comment}</p>
+                    <div className="flex gap-1">
+                      {[...Array(5)].map((_, i) => (
+                        <Star 
+                          key={i} 
+                          size={16} 
+                          className={i < testimonial.rating ? "fill-yellow-400 text-yellow-400" : "text-gray-300"} 
+                        />
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </ScrollArea>
           
           <div className="flex justify-center gap-4 mt-6">
             <button 
               className="p-2 rounded-full bg-coffee-dark text-white hover:bg-coffee-accent transition-colors"
               aria-label="Previous testimonial"
+              onClick={prevTestimonial}
             >
               <ChevronLeft size={20} />
             </button>
             <button 
               className="p-2 rounded-full bg-coffee-dark text-white hover:bg-coffee-accent transition-colors"
               aria-label="Next testimonial"
+              onClick={nextTestimonial}
             >
               <ChevronRight size={20} />
             </button>

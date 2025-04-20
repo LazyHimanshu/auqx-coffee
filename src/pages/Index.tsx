@@ -1,5 +1,5 @@
 
-import React from "react";
+import React, { useEffect } from "react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import HeroSection from "../components/HeroSection";
@@ -10,8 +10,16 @@ import GallerySection from "../components/GallerySection";
 import ContactSection from "../components/ContactSection";
 
 const Index: React.FC = () => {
+  // Apply overflow-x-hidden to body to prevent horizontal scrolling
+  useEffect(() => {
+    document.body.classList.add('overflow-x-hidden');
+    return () => {
+      document.body.classList.remove('overflow-x-hidden');
+    };
+  }, []);
+  
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen overflow-hidden">
       <Header />
       <HeroSection />
       <AboutSection />

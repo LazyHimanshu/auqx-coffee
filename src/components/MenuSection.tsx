@@ -96,25 +96,28 @@ const MenuSection: React.FC = () => {
     }
   ];
 
-  const renderMenuSection = (title: string, categories: MenuCategory[], darkBackground: boolean = false) => (
-    <div className={`py-16 ${darkBackground ? 'bg-coffee-dark text-white' : 'bg-coffee-cream'}`}>
+  // Let's make both menu sections dark background now
+  const renderMenuSection = (title: string, categories: MenuCategory[]) => (
+    <div className="py-16 bg-coffee-dark text-white">
       <div className="container mx-auto px-6">
-        <h3 className={`text-2xl font-bold mb-10 text-center ${darkBackground ? 'text-white' : 'text-coffee-dark'}`}>
-          OUR MENU
+        <h3 className="text-2xl font-bold mb-10 text-center text-white">
+          {title.toUpperCase()}
         </h3>
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {categories.map((category, index) => (
-            <div key={index} className="flex flex-col items-center">
-              <img 
-                src={category.items[0].image} 
-                alt={category.items[0].title} 
-                className="w-40 h-40 object-cover rounded-full mb-6"
-              />
-              <h4 className={`menu-category-title ${darkBackground ? 'text-white' : ''}`}>
+            <div key={index} className="flex flex-col items-center group">
+              <div className="w-40 h-40 rounded-full overflow-hidden mb-6 border-2 border-coffee-accent/50 shadow-lg transition-all duration-300 group-hover:border-coffee-accent">
+                <img 
+                  src={category.items[0].image} 
+                  alt={category.items[0].title} 
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+              </div>
+              <h4 className="text-xl font-semibold text-white mb-2 group-hover:text-coffee-accent transition-colors">
                 {category.title}
               </h4>
-              <p className={`text-center mb-4 ${darkBackground ? 'text-gray-300' : 'text-coffee-medium'}`}>
+              <p className="text-center mb-4 text-gray-300">
                 {category.items[0].description}
               </p>
             </div>
@@ -126,7 +129,7 @@ const MenuSection: React.FC = () => {
 
   return (
     <section id="menu">
-      {renderMenuSection("Beverages", menuCategories, true)}
+      {renderMenuSection("Beverages", menuCategories)}
       {renderMenuSection("Food", foodCategories)}
     </section>
   );

@@ -8,4 +8,27 @@
   .hide-scrollbar::-webkit-scrollbar {
     display: none;
   }
+  
+  /* Fix for horizontal overflow issues */
+  .no-horizontal-overflow {
+    overflow-x: hidden;
+  }
+  
+  /* Coffee hover effects */
+  .coffee-hover {
+    @apply transition-all duration-300;
+  }
+  
+  .coffee-hover:hover {
+    @apply bg-coffee-accent/10 transform -translate-y-1 shadow-lg;
+  }
+  
+  /* Image hover effects */
+  .image-hover {
+    @apply transition-transform duration-300;
+  }
+  
+  .image-hover:hover {
+    @apply scale-105;
+  }
 }
