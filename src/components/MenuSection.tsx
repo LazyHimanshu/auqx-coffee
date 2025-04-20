@@ -56,7 +56,7 @@ const MenuSection: React.FC = () => {
         {
           title: "Italian Soda",
           description: "Sparkling water with flavored syrup and a splash of cream",
-          image: "https://images.unsplash.com/photo-1525373612132-b3e820b87cea?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80"
+          image: "https://thumbs.dreamstime.com/b/snacks-refreshments-sandwiches-cherry-tomatoes-cakes-other-reception-66427051.jpg"
         }
       ]
     }
