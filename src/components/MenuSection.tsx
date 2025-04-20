@@ -36,7 +36,7 @@ const MenuSection: React.FC = () => {
         {
           title: "Iced Latte",
           description: "Chilled espresso mixed with cold milk and ice for a refreshing experience",
-          image: "https://thumbs.dreamstime.com/b/snacks-refreshments-sandwiches-cherry-tomatoes-cakes-other-reception-66427051.jpg"
+          image: "https://images.unsplash.com/photo-1517701604599-bb29b565090c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80"
         },
         {
           title: "Cold Brew",
