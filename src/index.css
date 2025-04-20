@@ -94,21 +94,30 @@
     overflow-x: hidden;
   }
   
-  /* Coffee hover effects */
-  .coffee-hover {
+  /* Animation utilities */
+  .transition-hover {
     @apply transition-all duration-300;
   }
   
-  .coffee-hover:hover {
-    @apply bg-coffee-accent/10 transform -translate-y-1 shadow-lg;
+  .hover-lift {
+    @apply transition-transform duration-300 hover:-translate-y-1;
+  }
+  
+  .hover-expand {
+    @apply transition-transform duration-300 hover:scale-105;
+  }
+  
+  .hover-shadow {
+    @apply transition-shadow duration-300 hover:shadow-lg;
+  }
+  
+  /* Combined hover effects */
+  .hover-card {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-lg;
   }
   
   /* Image hover effects */
-  .image-hover {
-    @apply transition-transform duration-300;
-  }
-  
-  .image-hover:hover {
-    @apply scale-105;
+  .image-zoom {
+    @apply transition-transform duration-500 hover:scale-110;
   }
 }

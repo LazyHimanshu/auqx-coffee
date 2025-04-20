@@ -27,10 +27,10 @@ const HeroSection: React.FC = () => {
               A morning without coffee is like sleep. Our coffee beans come from every best field in the world and our cups make joy.
             </p>
             <div className="flex flex-wrap gap-4">
-              <Button className="bg-coffee-accent hover:bg-coffee-accent/90 text-white">
+              <Button className="bg-coffee-accent hover:bg-coffee-accent transition-all duration-300 hover:shadow-lg hover:-translate-y-1 text-white">
                 Order Now
               </Button>
-              <Button variant="outline" className="border-coffee-accent text-coffee-accent hover:bg-coffee-accent/10">
+              <Button variant="outline" className="border-coffee-accent text-coffee-accent hover:border-coffee-accent hover:text-coffee-accent transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
                 Contact Us
               </Button>
             </div>
@@ -40,7 +40,7 @@ const HeroSection: React.FC = () => {
             <img 
               src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1200&auto=format&fit=crop" 
               alt="Coffee cup with latte art" 
-              className="max-w-full rounded-lg shadow-2xl animate-fade-in"
+              className="max-w-full rounded-lg shadow-2xl animate-fade-in transition-all duration-500 hover:shadow-xl hover:scale-[1.02]"
             />
           </div>
         </div>

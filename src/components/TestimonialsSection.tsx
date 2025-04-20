@@ -1,6 +1,6 @@
 
-import React, { useState, useEffect, useRef } from "react";
-import { ChevronLeft, ChevronRight, Star } from "lucide-react";
+import React from "react";
+import { Star } from "lucide-react";
 import { Card, CardContent } from "./ui/card";
 import {
   Carousel,
@@ -63,39 +63,41 @@ const TestimonialsSection: React.FC = () => {
             <CarouselContent className="pb-8">
               {testimonials.map((testimonial) => (
                 <CarouselItem key={testimonial.id} className="md:basis-1/2 lg:basis-1/3 snap-center">
-                  <Card className="shadow-md transition-all duration-300 transform h-full bg-white border-coffee-accent/10">
-                    <CardContent className="p-6 flex flex-col items-center text-center h-full">
-                      <div className="w-20 h-20 rounded-full overflow-hidden mb-4 border-2 border-coffee-accent shadow-md">
-                        <img 
-                          src={testimonial.avatar} 
-                          alt={testimonial.name} 
-                          className="w-full h-full object-cover image-hover"
-                          loading="lazy"
-                        />
-                      </div>
-                      <h3 className="font-bold text-xl text-coffee-dark">{testimonial.name}</h3>
-                      <p className="text-coffee-medium text-sm mb-4">{testimonial.role}</p>
-                      <p className="text-gray-600 mb-4 italic">{testimonial.comment}</p>
-                      <div className="flex gap-1 mt-auto">
-                        {[...Array(5)].map((_, i) => (
-                          <Star 
-                            key={i} 
-                            size={16} 
-                            className={i < testimonial.rating ? "fill-yellow-400 text-yellow-400" : "text-gray-300"} 
+                  <div className="p-1">
+                    <Card className="shadow-md transition-all duration-300 transform h-full bg-white border-coffee-accent/10 hover:shadow-xl hover:-translate-y-1">
+                      <CardContent className="p-6 flex flex-col items-center text-center h-full">
+                        <div className="w-20 h-20 rounded-full overflow-hidden mb-4 border-2 border-coffee-accent shadow-md transition-transform duration-300 hover:scale-105">
+                          <img 
+                            src={testimonial.avatar} 
+                            alt={testimonial.name} 
+                            className="w-full h-full object-cover"
+                            loading="lazy"
                           />
-                        ))}
-                      </div>
-                    </CardContent>
-                  </Card>
+                        </div>
+                        <h3 className="font-bold text-xl text-coffee-dark">{testimonial.name}</h3>
+                        <p className="text-coffee-medium text-sm mb-4">{testimonial.role}</p>
+                        <p className="text-gray-600 mb-4 italic">{testimonial.comment}</p>
+                        <div className="flex gap-1 mt-auto">
+                          {[...Array(5)].map((_, i) => (
+                            <Star 
+                              key={i} 
+                              size={16} 
+                              className={i < testimonial.rating ? "fill-yellow-400 text-yellow-400" : "text-gray-300"} 
+                            />
+                          ))}
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
                 </CarouselItem>
               ))}
             </CarouselContent>
             <div className="flex justify-center gap-4 mt-4">
               <CarouselPrevious 
-                className="static transform-none h-10 w-10 rounded-full bg-coffee-dark text-white hover:bg-coffee-medium transition-colors"
+                className="static transform-none h-10 w-10 rounded-full bg-coffee-dark text-white hover:bg-coffee-dark/90 transition-all duration-300 hover:-translate-y-1"
               />
               <CarouselNext 
-                className="static transform-none h-10 w-10 rounded-full bg-coffee-dark text-white hover:bg-coffee-medium transition-colors"
+                className="static transform-none h-10 w-10 rounded-full bg-coffee-dark text-white hover:bg-coffee-dark/90 transition-all duration-300 hover:-translate-y-1"
               />
             </div>
           </Carousel>
