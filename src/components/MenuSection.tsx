@@ -95,7 +95,6 @@ const MenuSection: React.FC = () => {
     }
   ];
 
-  // Make both menu sections dark background
   const renderMenuSection = (title: string, categories: MenuCategory[]) => (
     <div className="py-16 bg-coffee-dark text-white">
       <div className="container mx-auto px-6">
@@ -105,16 +104,16 @@ const MenuSection: React.FC = () => {
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {categories.map((category, index) => (
-            <div key={index} className="flex flex-col items-center coffee-hover group">
-              <div className="w-40 h-40 rounded-full overflow-hidden mb-6 border-2 border-coffee-accent/50 shadow-lg transition-all duration-300 group-hover:border-coffee-accent">
+            <div key={index} className="flex flex-col items-center group">
+              <div className="w-40 h-40 rounded-full overflow-hidden mb-6 border-2 border-coffee-accent/50 shadow-lg">
                 <img 
                   src={category.items[0].image} 
                   alt={category.items[0].title}
                   loading="lazy"
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  className="w-full h-full object-cover"
                 />
               </div>
-              <h4 className="text-xl font-semibold text-white mb-2 group-hover:text-coffee-accent transition-colors">
+              <h4 className="text-xl font-semibold text-white mb-2">
                 {category.title}
               </h4>
               <p className="text-center mb-4 text-gray-300">

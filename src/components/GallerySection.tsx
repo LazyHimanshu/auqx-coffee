@@ -54,23 +54,23 @@ const GallerySection: React.FC = () => {
           {galleryImages.map((image, index) => (
             <HoverCard key={index}>
               <HoverCardTrigger asChild>
-                <div className="group overflow-hidden rounded-lg shadow-lg coffee-hover cursor-pointer bg-black/20 border border-coffee-accent/20">
+                <div className="group overflow-hidden rounded-lg shadow-lg cursor-pointer transform transition-transform duration-300 hover:-translate-y-2 border border-coffee-accent/20 relative h-full">
                   <div className="aspect-square overflow-hidden">
                     <img 
                       src={image.src} 
                       alt={image.alt}
                       loading="lazy"
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-in-out"
+                      className="w-full h-full object-cover transition-all duration-700 ease-in-out group-hover:scale-110"
                     />
                   </div>
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent opacity-70 group-hover:opacity-90 transition-opacity duration-300"></div>
-                  <div className="absolute bottom-0 left-0 p-4">
-                    <h3 className="text-xl font-bold text-white">{image.title}</h3>
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent opacity-70 group-hover:opacity-90 transition-opacity duration-300"></div>
+                  <div className="absolute bottom-0 left-0 p-4 w-full">
+                    <h3 className="text-xl font-bold text-white group-hover:text-coffee-accent transition-colors duration-300">{image.title}</h3>
                   </div>
                 </div>
               </HoverCardTrigger>
-              <HoverCardContent className="w-80 bg-coffee-dark text-white border border-coffee-accent/30">
-                <div className="p-2">
+              <HoverCardContent className="w-80 bg-coffee-dark text-white border border-coffee-accent/30 shadow-xl p-0 overflow-hidden">
+                <div className="p-4">
                   <h3 className="text-lg font-bold text-coffee-accent mb-2">{image.title}</h3>
                   <p className="text-sm text-gray-300">{image.description}</p>
                 </div>
