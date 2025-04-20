@@ -1,9 +1,7 @@
-
 import React, { useState } from "react";
 import { ChevronLeft, ChevronRight, Star } from "lucide-react";
 import { Card, CardContent } from "./ui/card";
 import { ScrollArea } from "./ui/scroll-area";
-import "../components/ui/ScrollStyles.css";
 
 interface Testimonial {
   id: number;
