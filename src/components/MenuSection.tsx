@@ -51,12 +51,12 @@ const MenuSection: React.FC = () => {
         {
           title: "Fruit Smoothie",
           description: "Blended fresh fruits with ice and yogurt",
-          image: "https://images.unsplash.com/photo-1589734580748-6d13fb8b4ce3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80"
+          image: "https://images.unsplash.com/photo-1589734580748-6d13fb8b4ce3?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80"
         },
         {
           title: "Italian Soda",
           description: "Sparkling water with flavored syrup and a splash of cream",
-          image: "https://images.unsplash.com/photo-1525373612132-b3e820b87cea?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80"
+          image: "https://images.unsplash.com/photo-1525373612132-b3e820b87cea?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80"
         }
       ]
     }
@@ -69,7 +69,7 @@ const MenuSection: React.FC = () => {
         {
           title: "Breakfast Combo",
           description: "Eggs, bacon, toast, and coffee of your choice",
-          image: "https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80"
+          image: "https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80"
         }
       ]
     },
@@ -79,7 +79,7 @@ const MenuSection: React.FC = () => {
         {
           title: "Chocolate Cake",
           description: "Rich and moist chocolate cake served with a scoop of ice cream",
-          image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80"
+          image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80"
         }
       ]
     },
@@ -89,7 +89,7 @@ const MenuSection: React.FC = () => {
         {
           title: "Classic Cheeseburger",
           description: "Juicy beef patty with melted cheese and fresh vegetables",
-          image: "https://images.unsplash.com/photo-1550547660-d9450f859349?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80"
+          image: "https://images.unsplash.com/photo-1550547660-d9450f859349?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80"
         }
       ]
     }
@@ -104,19 +104,26 @@ const MenuSection: React.FC = () => {
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {categories.map((category, index) => (
-            <div key={index} className="flex flex-col items-center group">
-              <div className="w-40 h-40 rounded-full overflow-hidden mb-6 border-2 border-coffee-accent/50 shadow-lg">
+            <div 
+              key={index} 
+              className="flex flex-col items-center group transition-transform duration-300 hover:-translate-y-2 hover:shadow-lg"
+            >
+              <div className="w-40 h-40 rounded-full overflow-hidden mb-6 border-2 border-coffee-accent/50 shadow-lg transition-all duration-300 hover:shadow-xl">
                 <img 
                   src={category.items[0].image} 
                   alt={category.items[0].title}
                   loading="lazy"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+                  onError={(e) => {
+                    // Fallback image if the original doesn't load
+                    e.currentTarget.src = "https://images.unsplash.com/photo-1618160702438-9b02ab6515c9?auto=format&fit=crop&w=300&q=80";
+                  }}
                 />
               </div>
-              <h4 className="text-xl font-semibold text-white mb-2">
+              <h4 className="text-xl font-semibold text-white mb-2 transition-transform duration-300 group-hover:scale-105">
                 {category.title}
               </h4>
-              <p className="text-center mb-4 text-gray-300">
+              <p className="text-center mb-4 text-gray-300 transition-opacity duration-300 group-hover:text-white">
                 {category.items[0].description}
               </p>
             </div>
