@@ -34,7 +34,7 @@ const ContactSection: React.FC = () => {
                 <Mail className="text-coffee-accent flex-shrink-0 mt-1" />
                 <div>
                   <h3 className="font-semibold text-coffee-dark mb-1">Email</h3>
-                  <p className="text-coffee-medium">hello@coffeeshop.com</p>
+                  <p className="text-coffee-medium">lazyhim@coffeeshop.com</p>
                 </div>
               </div>
               
