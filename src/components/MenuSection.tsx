@@ -95,7 +95,7 @@ const MenuSection: React.FC = () => {
   ];
 
   const renderMenuSection = (title: string, categories: MenuCategory[]) => (
-    <div className="py-16 bg-coffee-dark text-white">
+    <div className="pt-4 pb-12 bg-coffee-dark text-white">
       <div className="container mx-auto px-6">
         <h3 className="text-2xl font-bold mb-10 text-center text-white">
           {title.toUpperCase()}
@@ -132,7 +132,7 @@ const MenuSection: React.FC = () => {
 
   return (
     <section id="menu">
-      <div className="py-03 bg-coffee-dark text-white">
+      <div className="py-05 bg-coffee-dark text-white">
         <h1 className="section-title mb-0 text-center text-white">OUR MENU</h1>
       </div>
       {renderMenuSection("Beverages", menuCategories)}
