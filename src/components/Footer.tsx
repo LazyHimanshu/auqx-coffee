@@ -18,8 +18,6 @@ const Footer: React.FC = () => {
             <p className="text-gray-400 mb-4">
               We are passionate about serving the finest coffee and creating a warm, welcoming space for our community.
             </p>
-             <p className="pt-0 pb-5 text-sm text-gray-400">Made with ❤️ & ☕ by Himanshu Dhakal</p>
-
             <div className="flex space-x-3">
               <a href="#" className="bg-coffee-medium/20 p-2 rounded-full text-white hover:bg-coffee-accent hover:text-white transition-colors duration-300">
                 <Facebook size={16} />
@@ -112,6 +110,8 @@ const Footer: React.FC = () => {
             <a href="#" className="hover:text-coffee-accent transition-colors">Terms of Service</a>
            
           </div>
+           <p>Made with ❤️ & ☕ by Himanshu Dhakal</p>
+
         </div>
       </div>
     </footer>
