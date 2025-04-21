@@ -134,6 +134,9 @@ const MenuSection: React.FC = () => {
     <section id="menu">
       <div className="pt-20 pb-6 bg-coffee-dark text-white">
         <h1 className="section-title mb-0 text-center text-white">OUR MENU</h1>
+        <p className="text-center text-[#D1D5DB] max-w-xl mx-auto text-base">
+    Savor the perfect cup of coffee, from bold espressos to creamy lattes, alongside delicious bites to complement every sip.
+  </p>
       </div>
       {renderMenuSection("Beverages", menuCategories)}
       {renderMenuSection("Food", foodCategories)}
