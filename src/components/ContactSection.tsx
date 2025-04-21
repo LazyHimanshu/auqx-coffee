@@ -42,8 +42,8 @@ const ContactSection: React.FC = () => {
                 <Clock className="text-coffee-accent flex-shrink-0 mt-1" />
                 <div>
                   <h3 className="font-semibold text-coffee-dark mb-1">Opening Hours</h3>
-                  <p className="text-coffee-medium">Monday - Friday: 7:00 AM - 8:00 PM</p>
-                  <p className="text-coffee-medium">Saturday - Sunday: 8:00 AM - 9:00 PM</p>
+                  <p className="text-coffee-medium">Monday - Friday: 7:00 AM - 9:00 PM</p>
+                  <p className="text-coffee-medium">Saturday - Sunday: 8:00 AM - 10:00 PM</p>
                 </div>
               </div>
             </div>
