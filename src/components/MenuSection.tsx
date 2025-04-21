@@ -132,7 +132,7 @@ const MenuSection: React.FC = () => {
 
   return (
     <section id="menu">
-      <div className="py-05 bg-coffee-dark text-white">
+      <div className="py-15 bg-coffee-dark text-white">
         <h1 className="section-title mb-0 text-center text-white">OUR MENU</h1>
       </div>
       {renderMenuSection("Beverages", menuCategories)}
