@@ -1,4 +1,3 @@
-
 import React from "react";
 import { Card, CardContent } from "./ui/card";
 
@@ -98,7 +97,9 @@ const MenuSection: React.FC = () => {
   const renderMenuSection = (title: string, categories: MenuCategory[]) => (
     <div className="py-16 bg-coffee-dark text-white">
       <div className="container mx-auto px-6">
-        <h2 className="section-title text-coffee-accent mb-10 text-center">{title.toUpperCase()}</h2>
+        <h3 className="text-2xl font-bold mb-10 text-center text-white">
+          {title.toUpperCase()}
+        </h3>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {categories.map((category, index) => (
             <div 
@@ -112,7 +113,6 @@ const MenuSection: React.FC = () => {
                   loading="lazy"
                   className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
                   onError={(e) => {
-                    // Fallback image if the original doesn't load
                     e.currentTarget.src = "https://images.unsplash.com/photo-1618160702438-9b02ab6515c9?auto=format&fit=crop&w=300&q=80";
                   }}
                 />
@@ -132,7 +132,9 @@ const MenuSection: React.FC = () => {
 
   return (
     <section id="menu">
-      <h1 className="section-title mb-16 text-center text-coffee-accent">OUR MENU</h1>
+      <div className="bg-black py-6 mb-16">
+        <h1 className="section-title mb-0 text-center text-coffee-accent">OUR MENU</h1>
+      </div>
       {renderMenuSection("Beverages", menuCategories)}
       {renderMenuSection("Food", foodCategories)}
     </section>
