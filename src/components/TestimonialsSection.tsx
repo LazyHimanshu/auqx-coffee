@@ -64,7 +64,7 @@ const TestimonialsSection: React.FC = () => {
               {testimonials.map((testimonial) => (
                 <CarouselItem key={testimonial.id} className="md:basis-1/2 lg:basis-1/3 snap-center">
                   <div className="p-1">
-                    <Card className="shadow-md transition-all duration-300 transform h-full bg-[#D9C6A1] border-coffee-accent/10 hover:shadow-xl hover:-translate-y-1">
+                    <Card className="shadow-md transition-all duration-300 transform h-full bg-[#F5F1E1] border-coffee-accent/10 hover:shadow-xl hover:-translate-y-1">
                       <CardContent className="p-6 flex flex-col items-center text-center h-full">
                         <div className="w-20 h-20 rounded-full overflow-hidden mb-4 border-2 border-coffee-accent shadow-md transition-transform duration-300 hover:scale-105">
                           <img 
