@@ -108,6 +108,8 @@ const Footer: React.FC = () => {
           <div className="mt-2 flex justify-center space-x-4">
             <a href="#" className="hover:text-coffee-accent transition-colors">Privacy Policy</a>
             <a href="#" className="hover:text-coffee-accent transition-colors">Terms of Service</a>
+            <p>Made with ❤️ & ☕ by Himanshu Dhakal</p>
+
           </div>
         </div>
       </div>
